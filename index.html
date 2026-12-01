@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>TV Brücke</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <img src="icon.svg" alt="" width="96" height="96">
+  <h1>TV Brücke</h1>
+  <p>Was soll dieses Gerät sein?</p>
+  <button id="be-tv" class="big" autofocus>Fernseher (empfangen)</button>
+  <button id="be-sender" class="big second">Bildschirm senden</button>
+</main>
+
+<main id="send" hidden>
+  <h1>Bildschirm senden</h1>
+  <form id="send-form">
+    <label for="code">Code vom Fernseher</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="ABCD-EFGH">
+    <label class="row"><input type="checkbox" id="hd"> Full HD (nur für starke Geräte)</label>
+    <button class="big" id="start">Übertragung starten</button>
+  </form>
+  <button id="stop" class="big second" hidden>Übertragung beenden</button>
+  <p id="send-status" role="status"></p>
+  <p class="small">Für Ton im Auswahlfenster „Audio teilen“ einschalten. Danach diesen PC leise stellen, sonst hörst du ihn doppelt.</p>
+  <button class="link" data-home>Zurück</button>
+</main>
+
+<main id="tv" hidden>
+  <video id="video" autoplay playsinline></video>
+  <div id="panel">
+    <h1>TV Brücke</h1>
+    <p>Am PC dieselbe Webseite öffnen, „Bildschirm senden“ wählen und diesen Code eingeben:</p>
+    <div id="tv-code">…</div>
+    <p id="tv-status" role="status"></p>
+    <button class="link" data-home>Zurück</button>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
